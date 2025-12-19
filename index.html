@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takyma Experience - Master Index</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --bright-gold: #FFD700;
+            --black: #000000;
+            --white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* LOGO DE FONDO CON LUZ RADIANTE */
+        .background-logo {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 55%; 
+            opacity: 0.45;
+            z-index: -2;
+            filter: brightness(1.8) saturate(1.5) drop-shadow(0 0 50px rgba(212, 175, 55, 0.6));
+        }
+
+        /* RESPLANDOR CENTRAL POTENCIADO (ESPLENDOR) */
+        .glow-center {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120vw; height: 120vh;
+            /* Una luz blanca-dorada muy fuerte en el centro que se difumina */
+            background: radial-gradient(circle at center, 
+                rgba(255, 215, 0, 0.3) 0%, 
+                rgba(212, 175, 55, 0.15) 30%, 
+                rgba(0,0,0,1) 70%);
+            z-index: -1;
+        }
+
+        header {
+            padding: 40px;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .header-logos img {
+            height: 90px;
+            filter: drop-shadow(0 0 20px rgba(212,175,55,0.7));
+        }
+
+        /* ESCENA DE LA RUEDA GIRATORIA */
+        .scene {
+            width: 100%;
+            height: 450px;
+            perspective: 1500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .carousel {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: rotateCarousel 45s linear infinite;
+        }
+
+        .scene:hover .carousel {
+            animation-play-state: paused;
+        }
+
+        .carousel-item {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 480px;
+            height: 55px;
+            margin-left: -240px;
+            margin-top: -27px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--white);
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            backface-visibility: hidden;
+            border-radius: 2px;
+        }
+
+        .carousel-item:hover {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--white);
+            box-shadow: 0 0 40px var(--bright-gold);
+            transform: scale(1.15) translateZ(50px);
+        }
+
+        .item-text {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.78rem;
+            font-weight: 400;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+
+        @keyframes rotateCarousel {
+            from { transform: rotateX(0deg); }
+            to { transform: rotateX(-360deg); }
+        }
+
+        /* POSICIONAMIENTO DE LOS 14 ENLACES EN EL ESPACIO 3D */
+        .carousel-item:nth-child(1)  { transform: rotateX(0deg) translateZ(400px); }
+        .carousel-item:nth-child(2)  { transform: rotateX(25.7deg) translateZ(400px); }
+        .carousel-item:nth-child(3)  { transform: rotateX(51.4deg) translateZ(400px); }
+        .carousel-item:nth-child(4)  { transform: rotateX(77.1deg) translateZ(400px); }
+        .carousel-item:nth-child(5)  { transform: rotateX(102.8deg) translateZ(400px); }
+        .carousel-item:nth-child(6)  { transform: rotateX(128.5deg) translateZ(400px); }
+        .carousel-item:nth-child(7)  { transform: rotateX(154.2deg) translateZ(400px); }
+        .carousel-item:nth-child(8)  { transform: rotateX(179.9deg) translateZ(400px); }
+        .carousel-item:nth-child(9)  { transform: rotateX(205.6deg) translateZ(400px); }
+        .carousel-item:nth-child(10) { transform: rotateX(231.3deg) translateZ(400px); }
+        .carousel-item:nth-child(11) { transform: rotateX(257deg) translateZ(400px); }
+        .carousel-item:nth-child(12) { transform: rotateX(282.7deg) translateZ(400px); }
+        .carousel-item:nth-child(13) { transform: rotateX(308.4deg) translateZ(400px); }
+        .carousel-item:nth-child(14) { transform: rotateX(334.1deg) translateZ(400px); }
+
+        footer {
+            position: fixed;
+            bottom: 35px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .copyright { font-size: 0.68rem; color: rgba(255,255,255,0.4); letter-spacing: 2px; }
+
+        @media (max-width: 768px) {
+            .carousel-item { width: 320px; margin-left: -160px; }
+            .background-logo { width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="images/takyma.png" class="background-logo" alt="Takyma">
+    
+    <div class="glow-center"></div>
+
+    <header>
+        <div class="header-logos">
+            <img src="images/legado.png" alt="Legado">
+        </div>
+    </header>
+
+    <div class="scene">
+        <div class="carousel">
+            <a href="https://webtakines.netlify.app" class="carousel-item" target="_blank"><span class="item-text">Takyma Investment Pioneer</span></a>
+            <a href="https://porcada-sactuary-web.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">Porcada Sanctuary</span></a>
+            <a href="https://ellegadodelaporcada.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">El Legado de la Porcada</span></a>
+            <a href="https://developmentlaporcada.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">Development La Porcada</span></a>
+            <a href="https://programaejecucion.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">Programa de Ejecución</span></a>
+            <a href="https://volumetria.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">Volumetría y Diseño</span></a>
+            <a href="https://porcadarestauracion.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">Restauración La Porcada</span></a>
+            <a href="https://pistaporcada.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">Pista Porcada</span></a>
+            <a href="https://lamarinadelaporcada.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">La Marina de la Porcada</span></a>
+            <a href="https://elranchoporcada.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">El Rancho Porcada</span></a>
+            <a href="https://oasisspaporcada.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">Oasis Spa Porcada</span></a>
+            <a href="https://legacyexplorers.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">Legacy Explorers</span></a>
+            <a href="https://centromedicolaporcada.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">Centro Médico La Porcada</span></a>
+            <a href="https://personalporcada.netlify.app/" class="carousel-item" target="_blank"><span class="item-text">Personal Porcada</span></a>
+        </div>
+    </div>
+
+    <footer>
+        <p class="copyright">&copy; 2025 TAKYMA INVESTMENT PIONEER | TODOS LOS DERECHOS RESERVADOS</p>
+    </footer>
+
+</body>
+</html>
